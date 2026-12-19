@@ -1,0 +1,15 @@
+# fetched docs + index are Dremio's content, rebuilt locally, never committed
+data/
+
+# raw per-question JSON is noisy, the .md report is the one worth committing
+reports/*.json
+
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# duplicate early runs
+reports/archive/

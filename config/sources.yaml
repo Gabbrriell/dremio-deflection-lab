@@ -1,0 +1,64 @@
+# Doc pages the bot is allowed to answer from.
+# Picked to match what actually fills a support queue: connecting sources,
+# drivers/BI tools, auth, Iceberg table maintenance, reflections, engines, slow queries.
+# Add a page here, run `fetch` + `index`, done.
+
+pages:
+  # --- Sources ---
+  - {url: "https://docs.dremio.com/dremio-cloud/bring-data/connect/object-storage/amazon-s3", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/bring-data/connect/databases/snowflake", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/bring-data/connect/databases/postgres", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/bring-data/connect/catalogs/iceberg-rest-catalog", product: cloud}
+  - {url: "https://docs.dremio.com/current/data-sources/object/s3", product: software}
+  - {url: "https://docs.dremio.com/current/data-sources/object/azure-storage", product: software}
+  - {url: "https://docs.dremio.com/current/data-sources/object/gcs", product: software}
+  - {url: "https://docs.dremio.com/current/data-sources/databases/snowflake", product: software}
+  - {url: "https://docs.dremio.com/current/data-sources/databases/postgres", product: software}
+  - {url: "https://docs.dremio.com/current/data-sources/databases/google-bigquery", product: software}
+  - {url: "https://docs.dremio.com/current/data-sources/databases/redshift", product: software}
+  - {url: "https://docs.dremio.com/current/data-sources/lakehouse-catalogs/iceberg-rest-catalog", product: software}
+  - {url: "https://docs.dremio.com/current/data-sources/lakehouse-catalogs/nessie", product: software}
+
+  # --- Iceberg + SQL commands ---
+  - {url: "https://docs.dremio.com/dremio-cloud/developer/data-formats/iceberg", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/sql/commands/create-table", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/sql/commands/create-table-as", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/sql/commands/optimize-table", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/sql/commands/vacuum-table", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/sql/commands/copy-into-table", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/sql/commands/merge", product: cloud}
+
+  # --- Reflections ---
+  - {url: "https://docs.dremio.com/current/acceleration/manual-reflections/", product: software}
+  - {url: "https://docs.dremio.com/current/acceleration/autonomous-reflections", product: software}
+  - {url: "https://docs.dremio.com/current/acceleration/manual-reflections/refreshing-reflections", product: software}
+  - {url: "https://docs.dremio.com/current/acceleration/manual-reflections/using-reflection-hints", product: software}
+  - {url: "https://docs.dremio.com/dremio-cloud/admin/performance/reflection-refresh", product: cloud}
+
+  # --- Drivers + BI tools ---
+  - {url: "https://docs.dremio.com/current/client-applications/drivers/arrow-flight-sql-odbc-driver", product: software}
+  - {url: "https://docs.dremio.com/current/client-applications/drivers/arrow-flight-sql-jdbc-driver", product: software}
+  - {url: "https://docs.dremio.com/current/client-applications/drivers/jdbc", product: software}
+  - {url: "https://docs.dremio.com/dremio-cloud/developer/arrow-flight", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/explore-analyze/client-apps/microsoft-power-bi", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/explore-analyze/client-apps/tableau", product: cloud}
+  - {url: "https://docs.dremio.com/current/client-applications/tableau", product: software}
+
+  # --- Auth + access ---
+  - {url: "https://docs.dremio.com/dremio-cloud/security/authentication/", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/security/authentication/personal-access-token", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/security/authentication/idp/okta", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/security/authentication/idp/microsoft-entra-id", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/security/privileges", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/security/roles", product: cloud}
+
+  # --- Engines + workloads ---
+  - {url: "https://docs.dremio.com/dremio-cloud/admin/engines/", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/admin/engines/workload-management", product: cloud}
+  - {url: "https://docs.dremio.com/current/admin/workloads/workload-management", product: software}
+
+  # --- Troubleshooting slow / failed queries ---
+  - {url: "https://docs.dremio.com/current/admin/monitoring/jobs/viewing-query-profiles", product: software}
+  - {url: "https://docs.dremio.com/current/admin/monitoring/jobs/analyzing-profiles/", product: software}
+  - {url: "https://docs.dremio.com/dremio-cloud/admin/monitor/jobs/profiles", product: cloud}
+  - {url: "https://docs.dremio.com/dremio-cloud/sql/system-tables/jobs", product: cloud}

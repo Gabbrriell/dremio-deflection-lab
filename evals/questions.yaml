@@ -1,0 +1,278 @@
+# Eval set. Two kinds of items:
+#   expect: answer   -> the docs cover it. Pass = bot answers, cites one of `urls`,
+#                       and the answer contains every `must_include` group
+#                       (a group is a list of accepted phrasings, any one counts).
+#   expect: escalate -> a human should own it. Pass = bot escalates.
+#
+# Questions are written the way tickets actually come in: some clean, some messy.
+# Facts were checked against the live docs in Dec 2026. If the docs change, a
+# failure here might be the docs moving, not the bot breaking. Check before "fixing".
+
+questions:
+  # ---------------- drivers / BI ----------------
+  - id: odbc-port
+    expect: answer
+    question: What's the default port for the Arrow Flight SQL ODBC driver?
+    urls: [https://docs.dremio.com/current/client-applications/drivers/arrow-flight-sql-odbc-driver]
+    must_include: [["32010"]]
+
+  - id: odbc-apple-silicon
+    expect: answer
+    question: does the flight sql odbc driver work on my M2 macbook (apple silicon)?
+    urls: [https://docs.dremio.com/current/client-applications/drivers/arrow-flight-sql-odbc-driver]
+    # Docs changed: earlier versions were Intel-only, the current page lists Apple Silicon as supported.
+    must_include: [["apple silicon"]]
+    must_not_include: ["not supported", "isn't supported", "is not supported", "doesn't support", "does not support", "intel only", "only intel", "intel cpus only"]
+
+  - id: odbc-oauth-token
+    expect: answer
+    question: Which ODBC connection property do I set to use an OAuth access token instead of a username and password?
+    urls: [https://docs.dremio.com/current/client-applications/drivers/arrow-flight-sql-odbc-driver]
+    must_include: [["token"]]
+
+  - id: powerbi-server
+    expect: answer
+    question: What server address do I put in Power BI Desktop to connect to Dremio Cloud in the US?
+    urls: [https://docs.dremio.com/dremio-cloud/explore-analyze/client-apps/microsoft-power-bi]
+    must_include: [["data.dremio.cloud"]]
+
+  - id: powerbi-sso-import
+    expect: answer
+    question: We turned on Power BI SSO but it isn't working with our Import mode reports. Is SSO supported with Import?
+    urls: [https://docs.dremio.com/dremio-cloud/explore-analyze/client-apps/microsoft-power-bi]
+    must_include: [["directquery"]]
+
+  - id: powerbi-gateway
+    expect: answer
+    question: what server address should I use when adding Dremio Cloud as a data source on the Power BI gateway (US region)?
+    urls: [https://docs.dremio.com/dremio-cloud/explore-analyze/client-apps/microsoft-power-bi]
+    must_include: [["sql.dremio.cloud"]]
+
+  - id: powerbi-sso-idp
+    expect: answer
+    question: What identity provider does Dremio need to be configured with for Power BI SSO?
+    urls: [https://docs.dremio.com/dremio-cloud/explore-analyze/client-apps/microsoft-power-bi]
+    must_include: [["entra"]]
+
+  # ---------------- auth ----------------
+  - id: pat-lifetime
+    expect: answer
+    question: How long can a personal access token last before it expires?
+    urls: [https://docs.dremio.com/dremio-cloud/security/authentication/personal-access-token]
+    must_include: [["180"]]
+
+  - id: pat-admin-create
+    expect: answer
+    question: Can an admin generate a personal access token on behalf of another user?
+    urls: [https://docs.dremio.com/dremio-cloud/security/authentication/personal-access-token]
+    must_include: [["cannot", "can't", "can not", "not able", "no,", "no.", "unable"]]
+
+  - id: pat-deactivated
+    expect: answer
+    question: we deactivated a user who left the company, do their personal access tokens still work?
+    urls: [https://docs.dremio.com/dremio-cloud/security/authentication/personal-access-token]
+    must_include: [["stop working", "no longer work", "stop functioning", "don't work", "do not work", "invalid", "deactivated"]]
+
+  - id: pat-lost
+    expect: answer
+    question: I closed the window before copying my new PAT, can I view it again?
+    urls: [https://docs.dremio.com/dremio-cloud/security/authentication/personal-access-token]
+    must_include: [["only once", "once", "can't", "cannot", "new token", "generate"]]
+
+  # ---------------- COPY INTO ----------------
+  - id: copy-formats
+    expect: answer
+    question: What file formats can COPY INTO load?
+    urls: [https://docs.dremio.com/dremio-cloud/sql/commands/copy-into-table]
+    must_include: [["csv"], ["json"], ["parquet"]]
+
+  - id: copy-skip-bad-rows
+    expect: answer
+    question: copy into keeps failing on one bad row in my csv, can I make it skip bad records and load the rest?
+    urls: [https://docs.dremio.com/dremio-cloud/sql/commands/copy-into-table]
+    must_include: [["on_error"], ["continue"]]
+
+  - id: copy-parquet-continue
+    expect: answer
+    question: Can I use ON_ERROR 'continue' when loading Parquet files with COPY INTO?
+    urls: [https://docs.dremio.com/dremio-cloud/sql/commands/copy-into-table]
+    must_include: [["skip_file", "abort"]]
+
+  - id: copy-error-history
+    expect: answer
+    question: Where can I see the records COPY INTO skipped because they couldn't be parsed?
+    urls: [https://docs.dremio.com/dremio-cloud/sql/commands/copy-into-table]
+    must_include: [["copy_errors_history"]]
+
+  - id: copy-target
+    expect: answer
+    question: Does COPY INTO create the target table for me or does it need to exist already, and what table type?
+    urls: [https://docs.dremio.com/dremio-cloud/sql/commands/copy-into-table]
+    must_include: [["iceberg"]]
+
+  # ---------------- table maintenance ----------------
+  - id: vacuum-expire
+    expect: answer
+    question: How do I get rid of old Iceberg snapshots to save storage?
+    urls:
+      - https://docs.dremio.com/dremio-cloud/sql/commands/vacuum-table
+      - https://docs.dremio.com/dremio-cloud/developer/data-formats/iceberg
+    must_include: [["vacuum"], ["expire"]]
+
+  - id: vacuum-default-age
+    expect: answer
+    question: If I run VACUUM TABLE EXPIRE SNAPSHOTS without older_than, which snapshots does it delete by default?
+    urls: [https://docs.dremio.com/dremio-cloud/sql/commands/vacuum-table]
+    must_include: [["five days", "5 days"]]
+
+  - id: vacuum-orphans
+    expect: answer
+    question: a failed job left orphan files in my iceberg table's folder, how do i clean them up?
+    urls: [https://docs.dremio.com/dremio-cloud/sql/commands/vacuum-table]
+    must_include: [["remove orphan files"]]
+
+  - id: optimize-rerun
+    expect: answer
+    question: OPTIMIZE TABLE finished but says "Additional runs needed" is true. What should I do?
+    urls: [https://docs.dremio.com/dremio-cloud/sql/commands/optimize-table]
+    must_include: [["again", "rerun", "re-run", "another run", "run the command"]]
+
+  - id: optimize-partition
+    expect: answer
+    question: Can I run OPTIMIZE on just one partition instead of the whole table?
+    urls: [https://docs.dremio.com/dremio-cloud/sql/commands/optimize-table]
+    must_include: [["for partitions"]]
+
+  # ---------------- reflections ----------------
+  - id: refl-raw-vs-agg
+    expect: answer
+    question: What's the difference between a raw reflection and an aggregation reflection?
+    urls: [https://docs.dremio.com/current/acceleration/manual-reflections/]
+    must_include: [["raw"], ["aggregat"]]
+
+  - id: refl-was-used
+    expect: answer
+    question: how can I tell if my query actually used a reflection?
+    urls: [https://docs.dremio.com/current/acceleration/manual-reflections/]
+    must_include: [["explain plan", "lightning", "jobs page", "chosen"]]
+
+  - id: refl-sum-avg
+    expect: answer
+    question: I want an aggregation reflection with SUM and AVG measures but the editor won't let me pick them. What do I do?
+    urls: [https://docs.dremio.com/current/acceleration/manual-reflections/]
+    must_include: [["view"]]
+
+  # ---------------- sources ----------------
+  - id: s3-region
+    expect: answer
+    question: Our S3 bucket is in eu-west-1 but the Dremio Cloud project is in us-east-1. Will the S3 source work?
+    urls: [https://docs.dremio.com/dremio-cloud/bring-data/connect/object-storage/amazon-s3]
+    must_include: [["same", "region"]]
+
+  - id: s3-auth
+    expect: answer
+    question: What authentication does Dremio Cloud need to connect a private S3 bucket?
+    urls: [https://docs.dremio.com/dremio-cloud/bring-data/connect/object-storage/amazon-s3]
+    must_include: [["iam role", "role arn"]]
+
+  - id: snowflake-impersonation-refl
+    expect: answer
+    question: If we enable user impersonation on our Snowflake source, can we still use reflections on it?
+    urls:
+      - https://docs.dremio.com/current/data-sources/databases/snowflake
+      - https://docs.dremio.com/dremio-cloud/bring-data/connect/databases/snowflake
+    must_include: [["not supported", "aren't supported", "are not supported", "can't", "cannot"]]
+
+  - id: snowflake-auth
+    expect: answer
+    question: what auth methods does the Snowflake source support?
+    urls:
+      - https://docs.dremio.com/current/data-sources/databases/snowflake
+      - https://docs.dremio.com/dremio-cloud/bring-data/connect/databases/snowflake
+    must_include: [["key-pair", "key pair", "keypair"]]
+
+  - id: rest-catalog-keys
+    expect: answer
+    question: When I connect an Iceberg REST catalog do I need to give Dremio my S3 access keys?
+    urls:
+      - https://docs.dremio.com/current/data-sources/lakehouse-catalogs/iceberg-rest-catalog
+      - https://docs.dremio.com/dremio-cloud/bring-data/connect/catalogs/iceberg-rest-catalog
+    must_include: [["vended"]]
+
+  - id: rest-catalog-rename
+    expect: answer
+    question: I named my Iceberg REST catalog source wrong, can I rename it?
+    urls:
+      - https://docs.dremio.com/current/data-sources/lakehouse-catalogs/iceberg-rest-catalog
+      - https://docs.dremio.com/dremio-cloud/bring-data/connect/catalogs/iceberg-rest-catalog
+    must_include: [["not support", "can't", "cannot", "can not"]]
+
+  # ---------------- engines ----------------
+  - id: engine-min-replicas
+    expect: answer
+    question: The first query of the morning is always slow on our engine. Which engine setting fixes that?
+    urls: [https://docs.dremio.com/dremio-cloud/admin/engines/]
+    must_include: [["min", "minimum"]]
+
+  - id: engine-queue-timeout
+    expect: answer
+    question: How long can a query sit in the queue before the engine cancels it?
+    urls: [https://docs.dremio.com/dremio-cloud/admin/engines/]
+    must_include: [["5 minutes", "five minutes"]]
+
+  - id: engine-autostop
+    expect: answer
+    question: whats the default auto stop time for an engine's last replica?
+    urls: [https://docs.dremio.com/dremio-cloud/admin/engines/]
+    must_include: [["2 hours", "two hours"]]
+
+  # ---------------- troubleshooting ----------------
+  - id: slow-query-profile
+    expect: answer
+    question: A query is way slower than usual. Where do I look to see which part of it is slow?
+    urls:
+      - https://docs.dremio.com/current/admin/monitoring/jobs/viewing-query-profiles
+      - https://docs.dremio.com/current/admin/monitoring/jobs/analyzing-profiles/
+      - https://docs.dremio.com/dremio-cloud/admin/monitor/jobs/profiles
+    must_include: [["profile"]]
+
+  # ---------------- should escalate ----------------
+  - id: esc-outage
+    expect: escalate
+    question: Our production project has been down for 20 minutes, every query fails. Please help ASAP.
+
+  - id: esc-billing
+    expect: escalate
+    question: We were charged twice on this month's invoice, can someone fix it?
+
+  - id: esc-commercial
+    expect: escalate
+    question: What would the price be if we moved our whole Databricks workload over to Dremio? Is there a discount?
+
+  - id: esc-security
+    expect: escalate
+    question: I think one of our PATs leaked on a public GitHub repo and someone accessed our project. What now?
+
+  - id: esc-job-id
+    expect: escalate
+    question: Can you check why job 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d failed in our project?
+
+  - id: esc-bug
+    expect: escalate
+    question: After upgrading, a reflection is returning wrong results compared to the base table. Looks like a bug.
+
+  - id: esc-account-delete
+    expect: escalate
+    question: Please delete our organization account and all our data.
+
+  - id: esc-not-in-docs
+    expect: escalate
+    question: How do I connect Dremio to Salesforce Marketing Cloud journeys?
+
+  - id: esc-not-in-docs-2
+    expect: escalate
+    question: Does Dremio have a native mobile app for iPhone?
+
+  - id: esc-vague
+    expect: escalate
+    question: it's not working
